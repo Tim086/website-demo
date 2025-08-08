@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>H.Digital</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">HoerleDigital.com</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home/Dashboard</a></li>
+                <li><a href="#" onclick="showPage('tools')">Tools</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+            <div class="user-info" id="userInfo"></div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Login Page -->
+        <div class="page active" id="loginPage">
+            <div class="login-container">
+                <h1>Welcome to TechSkills Portfolio</h1>
+                <p>Please login to explore the interactive features</p>
+                <div id="loginError" style="color: red; margin-bottom: 1rem;"></div>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username:</label>
+                        <input type="text" id="username" name="username" required>
+                        <small style="color: #666;">Try: admin, user, or demo</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password:</label>
+                        <input type="password" id="password" name="password" required>
+                        <small style="color: #666;">Try: password123</small>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div style="margin-top: 2rem; color: #666;">
+                    <h3>Demo Features:</h3>
+                    <ul style="text-align: left; margin-top: 1rem;">
+                        <li>✨ Interactive Calculator</li>
+                        <li>🌤️ Weather Information Widget</li>
+                        <li>📝 Task Management System</li>
+                        <li>🎨 Responsive Design</li>
+                        <li>🔐 Authentication System</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home/Dashboard Page -->
+        <div class="page" id="homePage">
+            <h1>Welcome to Your Dashboard!</h1>
+            <p>This website demonstrates advanced HTML, CSS, and JavaScript skills including:</p>
+            
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>🎨 Advanced CSS</h3>
+                    <p>Modern design with gradients, animations, glassmorphism effects, CSS Grid, Flexbox, and responsive design principles.</p>
+                </div>
+                <div class="card">
+                    <h3>⚡ JavaScript Functionality</h3>
+                    <p>Dynamic page navigation, form validation, local storage, interactive widgets, and DOM manipulation.</p>
+                </div>
+                <div class="card">
+                    <h3>🔐 Authentication System</h3>
+                    <p>Secure login system with session management and user state persistence.</p>
+                </div>
+                <div class="card">
+                    <h3>📱 Responsive Design</h3>
+                    <p>Mobile-first approach with adaptive layouts that work seamlessly across all devices.</p>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>🚀 Live Demo Stats</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: #667eea; font-weight: bold;" id="pageViews">0</div>
+                        <div>Page Views</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: #667eea; font-weight: bold;" id="loginTime">--:--</div>
+                        <div>Login Time</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; color: #667eea; font-weight: bold;" id="sessionDuration">0s</div>
+                        <div>Session Duration</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tools Page -->
+        <div class="page" id="toolsPage">
+            <h1>Interactive Tools & Widgets</h1>
+            
+            <div class="dashboard-grid">
+                <!-- Calculator -->
+                <div class="card">
+                    <h3>🧮 Advanced Calculator</h3>
+                    <div class="calculator">
+                        <input type="text" class="calc-display" id="calcDisplay" readonly>
+                        <div class="calc-buttons">
+                            <button class="calc-btn function" onclick="clearCalc()">AC</button>
+                            <button class="calc-btn function" onclick="deleteLast()">⌫</button>
+                            <button class="calc-btn function" onclick="appendToCalc('/')">/</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('*')">×</button>
+                            
+                            <button class="calc-btn number" onclick="appendToCalc('7')">7</button>
+                            <button class="calc-btn number" onclick="appendToCalc('8')">8</button>
+                            <button class="calc-btn number" onclick="appendToCalc('9')">9</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('-')">-</button>
+                            
+                            <button class="calc-btn number" onclick="appendToCalc('4')">4</button>
+                            <button class="calc-btn number" onclick="appendToCalc('5')">5</button>
+                            <button class="calc-btn number" onclick="appendToCalc('6')">6</button>
+                            <button class="calc-btn operator" onclick="appendToCalc('+')">+</button>
+                            
+                            <button class="calc-btn number" onclick="appendToCalc('1')">1</button>
+                            <button class="calc-btn number" onclick="appendToCalc('2')">2</button>
+                            <button class="calc-btn number" onclick="appendToCalc('3')">3</button>
+                            <button class="calc-btn operator" onclick="calculate()" style="grid-row: span 2; height: 130px;">=</button>
+                            
+                            <button class="calc-btn number" onclick="appendToCalc('0')" style="grid-column: span 2;">0</button>
+                            <button class="calc-btn number" onclick="appendToCalc('.')">.</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Widget -->
+                <div class="card">
+                    <h3>🌤️ Weather Information</h3>
+                    <div class="weather-widget">
+                        <div class="weather-input">
+                            <input type="text" id="cityInput" placeholder="Enter city name" value="London">
+                            <button class="btn" onclick="getWeather()">Get Weather</button>
+                        </div>
+                        <div id="weatherResult" class="weather-result">
+                            <div id="cityName">London</div>
+                            <div class="weather-temp" id="temperature">22°</div>
+                            <div id="description">Partly cloudy</div>
+                            <div style="margin-top: 1rem;">
+                                <span id="humidity">Humidity: 65%</span> | 
+                                <span id="windSpeed">Wind: 10 km/h</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task Manager -->
+                <div class="card">
+                    <h3>📝 Task Manager</h3>
+                    <div class="task-input">
+                        <input type="text" id="taskInput" placeholder="Enter a new task...">
+                        <button class="btn" onclick="addTask()">Add Task</button>
+                    </div>
+                    <ul id="taskList" class="task-list">
+                        <!-- Tasks will be added here dynamically -->
+                    </ul>
+                    <div style="margin-top: 1rem; text-align: center; color: #666;">
+                        Tasks completed: <span id="taskCounter">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
